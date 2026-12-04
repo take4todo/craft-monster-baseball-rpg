@@ -3381,6 +3381,210 @@
         ]
       };
 
+      const QUESTION_BANKS_BY_GRADE = {
+        1: {
+          math: [
+            { category: 'たし算', q: '3 ＋ 4 ＝ いくつ？', choices: [ { emoji: '🍎', text: '7' }, { emoji: '🍎', text: '6' }, { emoji: '🍎', text: '8' }, { emoji: '🍎', text: '5' } ], answer: 0 },
+            { category: 'たし算', q: '野球ボールが 5こ あります。\n2こ もらうと ぜんぶで 何こ？', choices: [ { emoji: '⚾', text: '7こ' }, { emoji: '⚾', text: '6こ' }, { emoji: '⚾', text: '8こ' }, { emoji: '⚾', text: '3こ' } ], answer: 0 },
+            { category: 'ひき算', q: '9 − 3 ＝ いくつ？', choices: [ { emoji: '🍬', text: '6' }, { emoji: '🍬', text: '5' }, { emoji: '🍬', text: '7' }, { emoji: '🍬', text: '4' } ], answer: 0 },
+            { category: 'ひき算', q: 'あめが 8こ あります。\n3こ たべると のこりは 何こ？', choices: [ { emoji: '🍬', text: '5こ' }, { emoji: '🍬', text: '6こ' }, { emoji: '🍬', text: '4こ' }, { emoji: '🍬', text: '11こ' } ], answer: 0 },
+            { category: '10のたし算', q: '6 ＋ 4 ＝ いくつ？', choices: [ { emoji: '🔟', text: '10' }, { emoji: '🔟', text: '9' }, { emoji: '🔟', text: '11' }, { emoji: '🔟', text: '8' } ], answer: 0 },
+            { category: 'くり上がりのたし算', q: '8 ＋ 5 ＝ いくつ？', choices: [ { emoji: '✨', text: '13' }, { emoji: '✨', text: '12' }, { emoji: '✨', text: '14' }, { emoji: '✨', text: '11' } ], answer: 0 },
+            { category: 'くり下がりのひき算', q: '13 − 6 ＝ いくつ？', choices: [ { emoji: '✨', text: '7' }, { emoji: '✨', text: '6' }, { emoji: '✨', text: '8' }, { emoji: '✨', text: '9' } ], answer: 0 },
+            { category: 'かずの大きさ', q: 'いちばん 大きい かずは どれ？', choices: [ { emoji: '🔢', text: '17' }, { emoji: '🔢', text: '12' }, { emoji: '🔢', text: '9' }, { emoji: '🔢', text: '15' } ], answer: 0 },
+            { category: 'とけい', q: 'とけいの 長い はりが 12、短い はりが 3を さしています。\n何時かな？', choices: [ { emoji: '🕒', text: '3時' }, { emoji: '🕒', text: '12時' }, { emoji: '🕒', text: '4時' }, { emoji: '🕒', text: '3時半' } ], answer: 0 },
+            { category: 'かたち', q: 'まるい かたちは どれ？', choices: [ { emoji: '⭕', text: '円（まる）' }, { emoji: '⭕', text: '四角（しかく）' }, { emoji: '⭕', text: '三角（さんかく）' }, { emoji: '⭕', text: '長方形' } ], answer: 0 }
+          ],
+          japanese: [
+            { category: 'ひらがな', q: '「やきゅう」の さいしょの 文字は どれ？', choices: [ { emoji: '✏️', text: 'や' }, { emoji: '✏️', text: 'ゆ' }, { emoji: '✏️', text: 'よ' }, { emoji: '✏️', text: 'ら' } ], answer: 0 },
+            { category: 'カタカナ', q: '「グローブ」の 文字は どれが 正しい？', choices: [ { emoji: '🧤', text: 'グローブ' }, { emoji: '🧤', text: 'クローブ' }, { emoji: '🧤', text: 'グローフ' }, { emoji: '🧤', text: 'グローブー' } ], answer: 0 },
+            { category: 'は／を／へ', q: '「わたし（　）ボールを なげる」\n（　）に 入るのは どれ？', choices: [ { emoji: '📝', text: 'は' }, { emoji: '📝', text: 'を' }, { emoji: '📝', text: 'へ' }, { emoji: '📝', text: 'の' } ], answer: 0 },
+            { category: 'は／を／へ', q: '「ボールを なげる」の「ボール（　）」に 入るのは どれ？', choices: [ { emoji: '📝', text: 'を' }, { emoji: '📝', text: 'は' }, { emoji: '📝', text: 'へ' }, { emoji: '📝', text: 'が' } ], answer: 0 },
+            { category: 'はんたいの言葉', q: '「おおきい」の はんたいの 言葉は どれ？', choices: [ { emoji: '🔁', text: 'ちいさい' }, { emoji: '🔁', text: 'たかい' }, { emoji: '🔁', text: 'はやい' }, { emoji: '🔁', text: 'まるい' } ], answer: 0 },
+            { category: 'はんたいの言葉', q: '「あかるい」の はんたいの 言葉は どれ？', choices: [ { emoji: '🔁', text: 'くらい' }, { emoji: '🔁', text: 'あつい' }, { emoji: '🔁', text: 'ひろい' }, { emoji: '🔁', text: 'かたい' } ], answer: 0 },
+            { category: '文の読み方', q: '「たなかさんが バットを ふる。」\nバットを ふるのは だれ？', choices: [ { emoji: '📖', text: 'たなかさん' }, { emoji: '📖', text: 'バット' }, { emoji: '📖', text: 'ボール' }, { emoji: '📖', text: 'せんせい' } ], answer: 0 },
+            { category: 'なかまの言葉', q: '「くだもの」の なかまは どれ？', choices: [ { emoji: '🍓', text: 'りんご' }, { emoji: '🍓', text: 'いぬ' }, { emoji: '🍓', text: 'くるま' }, { emoji: '🍓', text: 'ほん' } ], answer: 0 },
+            { category: 'カタカナ', q: '「ピッチャー」を カタカナで 正しく 書いたのは どれ？', choices: [ { emoji: '✏️', text: 'ピッチャー' }, { emoji: '✏️', text: 'ビッチャー' }, { emoji: '✏️', text: 'ピツチャー' }, { emoji: '✏️', text: 'ピッチャ' } ], answer: 0 },
+            { category: '文の読み方', q: '「あさ、こうえんで キャッチボールを した。」\nキャッチボールを したのは いつ？', choices: [ { emoji: '📖', text: 'あさ' }, { emoji: '📖', text: 'よる' }, { emoji: '📖', text: 'こうえん' }, { emoji: '📖', text: 'きのう' } ], answer: 0 }
+          ],
+          english: [
+            { category: '英語リスニング（色）', speech: 'red', phonemes: ['R', 'EH', 'D'], wordPairs: [{ en: 'red', kata: 'レッド' }], q: '🔊 聞こえた色は どれかな？', choices: [ { emoji: '🔴', text: '赤（あか）' }, { emoji: '🔵', text: '青（あお）' }, { emoji: '🟡', text: '黄（き）' }, { emoji: '🟢', text: '緑（みどり）' } ], answer: 0 },
+            { category: '英語リスニング（色）', speech: 'blue', phonemes: ['B', 'L', 'UW'], wordPairs: [{ en: 'blue', kata: 'ブルー' }], q: '🔊 聞こえた色は どれかな？', choices: [ { emoji: '🔵', text: '青（あお）' }, { emoji: '🔴', text: '赤（あか）' }, { emoji: '⚪', text: '白（しろ）' }, { emoji: '⚫', text: '黒（くろ）' } ], answer: 0 },
+            { category: '英語リスニング（動物）', speech: 'dog', phonemes: ['D', 'AO', 'G'], wordPairs: [{ en: 'dog', kata: 'ドッグ' }], q: '🔊 聞こえた動物は どれかな？', choices: [ { emoji: '🐶', text: '犬（いぬ）' }, { emoji: '🐱', text: 'ねこ' }, { emoji: '🐰', text: 'うさぎ' }, { emoji: '🐦', text: 'とり' } ], answer: 0 },
+            { category: '英語リスニング（動物）', speech: 'cat', phonemes: ['K', 'AE', 'T'], wordPairs: [{ en: 'cat', kata: 'キャット' }], q: '🔊 聞こえた動物は どれかな？', choices: [ { emoji: '🐱', text: 'ねこ' }, { emoji: '🐶', text: '犬（いぬ）' }, { emoji: '🐴', text: 'うま' }, { emoji: '🐘', text: 'ぞう' } ], answer: 0 },
+            { category: '英語リスニング（あいさつ）', speech: 'Hello!', phonemes: ['HH', 'AH', 'L', 'OW'], wordPairs: [{ en: 'Hello!', kata: 'ハロー！' }], q: '🔊 聞こえたあいさつは どの意味かな？', choices: [ { emoji: '👋', text: 'こんにちは！' }, { emoji: '🌙', text: 'おやすみ' }, { emoji: '🙏', text: 'ありがとう' }, { emoji: '👋', text: 'さようなら' } ], answer: 0 },
+            { category: '英語リスニング（数）', speech: 'three', phonemes: ['TH', 'R', 'IY'], wordPairs: [{ en: 'three', kata: 'スリー' }], q: '🔊 聞こえた数は どれかな？', choices: [ { emoji: '3️⃣', text: '3' }, { emoji: '3️⃣', text: '1' }, { emoji: '3️⃣', text: '5' }, { emoji: '3️⃣', text: '2' } ], answer: 0 },
+            { category: '英語リスニング（数）', speech: 'one', phonemes: ['W', 'AH', 'N'], wordPairs: [{ en: 'one', kata: 'ワン' }], q: '🔊 聞こえた数は どれかな？', choices: [ { emoji: '1️⃣', text: '1' }, { emoji: '1️⃣', text: '2' }, { emoji: '1️⃣', text: '10' }, { emoji: '1️⃣', text: '7' } ], answer: 0 },
+            { category: '英語リスニング（食べ物）', speech: 'apple', phonemes: ['AE', 'P', 'AH', 'L'], wordPairs: [{ en: 'apple', kata: 'アップル' }], q: '🔊 聞こえた食べ物は どれかな？', choices: [ { emoji: '🍎', text: 'りんご' }, { emoji: '🍌', text: 'バナナ' }, { emoji: '🍊', text: 'みかん' }, { emoji: '🍇', text: 'ぶどう' } ], answer: 0 },
+            { category: '英語リスニング（体）', speech: 'hand', phonemes: ['HH', 'AE', 'N', 'D'], wordPairs: [{ en: 'hand', kata: 'ハンド' }], q: '🔊 聞こえた体の部分は どれかな？', choices: [ { emoji: '✋', text: '手（て）' }, { emoji: '🦶', text: '足（あし）' }, { emoji: '👀', text: '目（め）' }, { emoji: '👂', text: '耳（みみ）' } ], answer: 0 },
+            { category: '英語リスニング（野球）', speech: 'ball', phonemes: ['B', 'AO', 'L'], wordPairs: [{ en: 'ball', kata: 'ボール' }], q: '🔊 聞こえたものは どれかな？', choices: [ { emoji: '⚾', text: 'ボール' }, { emoji: '🏏', text: 'バット' }, { emoji: '🧤', text: 'グローブ' }, { emoji: '👟', text: 'くつ' } ], answer: 0 }
+          ]
+        },
+        2: {
+          math: [
+            { category: '筆算たし算', q: '34 ＋ 25 ＝ いくつ？', choices: [ { emoji: '✏️', text: '59' }, { emoji: '✏️', text: '58' }, { emoji: '✏️', text: '69' }, { emoji: '✏️', text: '49' } ], answer: 0 },
+            { category: '筆算たし算', q: '47 ＋ 36 ＝ いくつ？（くり上がりに気をつけて）', choices: [ { emoji: '✏️', text: '83' }, { emoji: '✏️', text: '73' }, { emoji: '✏️', text: '84' }, { emoji: '✏️', text: '81' } ], answer: 0 },
+            { category: '筆算ひき算', q: '85 − 42 ＝ いくつ？', choices: [ { emoji: '✏️', text: '43' }, { emoji: '✏️', text: '33' }, { emoji: '✏️', text: '47' }, { emoji: '✏️', text: '42' } ], answer: 0 },
+            { category: '筆算ひき算', q: '72 − 38 ＝ いくつ？（くり下がりに気をつけて）', choices: [ { emoji: '✏️', text: '34' }, { emoji: '✏️', text: '44' }, { emoji: '✏️', text: '36' }, { emoji: '✏️', text: '24' } ], answer: 0 },
+            { category: '九九', q: '3 × 4 ＝ いくつ？', choices: [ { emoji: '✖️', text: '12' }, { emoji: '✖️', text: '7' }, { emoji: '✖️', text: '14' }, { emoji: '✖️', text: '9' } ], answer: 0 },
+            { category: '九九', q: 'バットが 1箱に 6本ずつ、4箱あります。\nぜんぶで 何本？', choices: [ { emoji: '🏏', text: '24本' }, { emoji: '🏏', text: '18本' }, { emoji: '🏏', text: '30本' }, { emoji: '🏏', text: '10本' } ], answer: 0 },
+            { category: '九九', q: '7 × 8 ＝ いくつ？', choices: [ { emoji: '✖️', text: '56' }, { emoji: '✖️', text: '54' }, { emoji: '✖️', text: '48' }, { emoji: '✖️', text: '64' } ], answer: 0 },
+            { category: '長さ', q: '1m は 何cm？', choices: [ { emoji: '📏', text: '100cm' }, { emoji: '📏', text: '10cm' }, { emoji: '📏', text: '1000cm' }, { emoji: '📏', text: '50cm' } ], answer: 0 },
+            { category: '長さ', q: 'ものさしで はかったら 15cm でした。\nmm では いくつ？', choices: [ { emoji: '📏', text: '150mm' }, { emoji: '📏', text: '15mm' }, { emoji: '📏', text: '105mm' }, { emoji: '📏', text: '1500mm' } ], answer: 0 },
+            { category: '時こく', q: '3時20分の 10分後は 何時何分？', choices: [ { emoji: '🕒', text: '3時30分' }, { emoji: '🕒', text: '3時10分' }, { emoji: '🕒', text: '4時20分' }, { emoji: '🕒', text: '3時25分' } ], answer: 0 }
+          ],
+          japanese: [
+            { category: '漢字の読み', q: '「野球」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'やきゅう' }, { emoji: '📖', text: 'やたま' }, { emoji: '📖', text: 'のきゅう' }, { emoji: '📖', text: 'やっきゅう' } ], answer: 0 },
+            { category: '漢字の読み', q: '「学校」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'がっこう' }, { emoji: '📖', text: 'かっこう' }, { emoji: '📖', text: 'がくこう' }, { emoji: '📖', text: 'がっこ' } ], answer: 0 },
+            { category: '漢字の読み', q: '「大きい」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'おおきい' }, { emoji: '📖', text: 'だいきい' }, { emoji: '📖', text: 'おきい' }, { emoji: '📖', text: 'たいきい' } ], answer: 0 },
+            { category: 'カタカナ', q: '「ホームラン」を カタカナで 正しく書いたのは どれ？', choices: [ { emoji: '✏️', text: 'ホームラン' }, { emoji: '✏️', text: 'ホームランー' }, { emoji: '✏️', text: 'ホ一ムラン' }, { emoji: '✏️', text: 'ホームランン' } ], answer: 0 },
+            { category: '主語と述語', q: '「ピッチャーが ボールを 投げた。」\n「投げた」のは だれ？', choices: [ { emoji: '📝', text: 'ピッチャー' }, { emoji: '📝', text: 'ボール' }, { emoji: '📝', text: 'バッター' }, { emoji: '📝', text: 'キャッチャー' } ], answer: 0 },
+            { category: 'こそあど言葉', q: '遠くにあるものを さす言葉は どれ？\n「（　）のボール、取って！」', choices: [ { emoji: '📝', text: 'あの' }, { emoji: '📝', text: 'この' }, { emoji: '📝', text: 'その' }, { emoji: '📝', text: 'どの' } ], answer: 0 },
+            { category: 'はんたいの言葉', q: '「速い」の はんたいの言葉は どれ？', choices: [ { emoji: '🔁', text: '遅い' }, { emoji: '🔁', text: '早い' }, { emoji: '🔁', text: '強い' }, { emoji: '🔁', text: '重い' } ], answer: 0 },
+            { category: '文の読み方', q: '「雨がふったので、試合は中止になった。」\n試合が中止になった理由は どれ？', choices: [ { emoji: '📖', text: '雨がふったから' }, { emoji: '📖', text: '負けたから' }, { emoji: '📖', text: 'ボールがなかったから' }, { emoji: '📖', text: '夕方だったから' } ], answer: 0 },
+            { category: '漢字の読み', q: '「元気」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'げんき' }, { emoji: '📖', text: 'がんき' }, { emoji: '📖', text: 'げんぎ' }, { emoji: '📖', text: 'もとき' } ], answer: 0 },
+            { category: '様子の言葉', q: '「ボールが（　）ころがった。」\n様子を表す言葉として合うのは どれ？', choices: [ { emoji: '📝', text: 'コロコロ' }, { emoji: '📝', text: 'たくさん' }, { emoji: '📝', text: 'すぐに' }, { emoji: '📝', text: 'とても' } ], answer: 0 }
+          ],
+          english: [
+            { category: '英語リスニング（数）', speech: 'ten', phonemes: ['T', 'EH', 'N'], wordPairs: [{ en: 'ten', kata: 'テン' }], q: '🔊 聞こえた数は どれかな？', choices: [ { emoji: '🔟', text: '10' }, { emoji: '🔟', text: '2' }, { emoji: '🔟', text: '5' }, { emoji: '🔟', text: '9' } ], answer: 0 },
+            { category: '英語リスニング（果物）', speech: 'banana', phonemes: ['B', 'AH', 'N', 'AE', 'N', 'AH'], wordPairs: [{ en: 'banana', kata: 'バナナ' }], q: '🔊 聞こえた果物は どれかな？', choices: [ { emoji: '🍌', text: 'バナナ' }, { emoji: '🍎', text: 'りんご' }, { emoji: '🍓', text: 'いちご' }, { emoji: '🍈', text: 'メロン' } ], answer: 0 },
+            { category: '英語リスニング（天気）', speech: 'sunny', phonemes: ['S', 'AH', 'N', 'IY'], wordPairs: [{ en: 'sunny', kata: 'サニー' }], q: '🔊 聞こえた天気は どれかな？', choices: [ { emoji: '☀️', text: '晴れ' }, { emoji: '🌧️', text: '雨' }, { emoji: '☁️', text: 'くもり' }, { emoji: '❄️', text: '雪' } ], answer: 0 },
+            { category: '英語リスニング（天気）', speech: 'rainy', phonemes: ['R', 'EY', 'N', 'IY'], wordPairs: [{ en: 'rainy', kata: 'レイニー' }], q: '🔊 聞こえた天気は どれかな？', choices: [ { emoji: '🌧️', text: '雨' }, { emoji: '☀️', text: '晴れ' }, { emoji: '❄️', text: '雪' }, { emoji: '☁️', text: 'くもり' } ], answer: 0 },
+            { category: '英語リスニング（体）', speech: 'eye', phonemes: ['AY'], wordPairs: [{ en: 'eye', kata: 'アイ' }], q: '🔊 聞こえた体の部分は どれかな？', choices: [ { emoji: '👀', text: '目（め）' }, { emoji: '👂', text: '耳（みみ）' }, { emoji: '👃', text: '鼻（はな）' }, { emoji: '✋', text: '手（て）' } ], answer: 0 },
+            { category: '英語リスニング（あいさつ）', speech: 'Thank you!', phonemes: ['TH', 'AE', 'NG', 'K', '_', 'Y', 'UW'], wordPairs: [{ en: 'Thank', kata: 'サンク' }, { en: 'you!', kata: 'ユー！' }], q: '🔊 聞こえたあいさつは どの意味かな？', choices: [ { emoji: '🙏', text: 'ありがとう！' }, { emoji: '👋', text: 'こんにちは！' }, { emoji: '🌅', text: 'おはよう！' }, { emoji: '👋', text: 'さようなら！' } ], answer: 0 },
+            { category: '英語リスニング（動物）', speech: 'bird', phonemes: ['B', 'ER', 'D'], wordPairs: [{ en: 'bird', kata: 'バード' }], q: '🔊 聞こえた動物は どれかな？', choices: [ { emoji: '🐦', text: 'とり' }, { emoji: '🐶', text: '犬（いぬ）' }, { emoji: '🐟', text: 'さかな' }, { emoji: '🐱', text: 'ねこ' } ], answer: 0 },
+            { category: '英語リスニング（色）', speech: 'yellow', phonemes: ['Y', 'EH', 'L', 'OW'], wordPairs: [{ en: 'yellow', kata: 'イエロー' }], q: '🔊 聞こえた色は どれかな？', choices: [ { emoji: '🟡', text: '黄（き）' }, { emoji: '🟢', text: '緑（みどり）' }, { emoji: '🔴', text: '赤（あか）' }, { emoji: '🟣', text: '紫（むらさき）' } ], answer: 0 },
+            { category: '英語リスニング（文房具）', speech: 'pencil', phonemes: ['P', 'EH', 'N', 'S', 'AH', 'L'], wordPairs: [{ en: 'pencil', kata: 'ペンシル' }], q: '🔊 聞こえたものは どれかな？', choices: [ { emoji: '✏️', text: 'えんぴつ' }, { emoji: '📏', text: 'ものさし' }, { emoji: '📓', text: 'ノート' }, { emoji: '✂️', text: 'はさみ' } ], answer: 0 },
+            { category: '英語リスニング（好きなもの）', speech: 'I like soccer!', phonemes: ['AY', '_', 'L', 'AY', 'K', '_', 'S', 'AA', 'K', 'ER'], wordPairs: [{ en: 'I', kata: 'アイ' }, { en: 'like', kata: 'ライク' }, { en: 'soccer!', kata: 'サッカー！' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '⚽', text: 'サッカーがすき！' }, { emoji: '⚾', text: '野球がすき！' }, { emoji: '🏀', text: 'バスケがすき！' }, { emoji: '🎾', text: 'テニスがすき！' } ], answer: 0 }
+          ]
+        },
+        3: {
+          math: [
+            { category: 'わり算', q: '12 ÷ 3 ＝ いくつ？', choices: [ { emoji: '➗', text: '4' }, { emoji: '➗', text: '3' }, { emoji: '➗', text: '6' }, { emoji: '➗', text: '9' } ], answer: 0 },
+            { category: 'わり算', q: 'ボールを 24こ、4人で 同じ数ずつ分けると\n1人 何こ？', choices: [ { emoji: '⚾', text: '6こ' }, { emoji: '⚾', text: '5こ' }, { emoji: '⚾', text: '8こ' }, { emoji: '⚾', text: '4こ' } ], answer: 0 },
+            { category: 'あまりのあるわり算', q: '17 ÷ 5 の あまりは いくつ？', choices: [ { emoji: '➗', text: '2' }, { emoji: '➗', text: '3' }, { emoji: '➗', text: '1' }, { emoji: '➗', text: '4' } ], answer: 0 },
+            { category: 'かけ算の筆算', q: '23 × 3 ＝ いくつ？', choices: [ { emoji: '✖️', text: '69' }, { emoji: '✖️', text: '66' }, { emoji: '✖️', text: '63' }, { emoji: '✖️', text: '79' } ], answer: 0 },
+            { category: '大きな数', q: '1万 を 10こ 集めた数は どれ？', choices: [ { emoji: '🔢', text: '10万' }, { emoji: '🔢', text: '100万' }, { emoji: '🔢', text: '1000万' }, { emoji: '🔢', text: '1億' } ], answer: 0 },
+            { category: '円と球', q: '円の まん中の点から まわりまでの 長さを\n何という？', choices: [ { emoji: '⭕', text: '半径（はんけい）' }, { emoji: '⭕', text: '直径（ちょっけい）' }, { emoji: '⭕', text: '中心（ちゅうしん）' }, { emoji: '⭕', text: '円周（えんしゅう）' } ], answer: 0 },
+            { category: '円と球', q: '半径 5cm の円の 直径は 何cm？', choices: [ { emoji: '⭕', text: '10cm' }, { emoji: '⭕', text: '5cm' }, { emoji: '⭕', text: '15cm' }, { emoji: '⭕', text: '25cm' } ], answer: 0 },
+            { category: '重さ', q: '1kg は 何g？', choices: [ { emoji: '⚖️', text: '1000g' }, { emoji: '⚖️', text: '100g' }, { emoji: '⚖️', text: '10g' }, { emoji: '⚖️', text: '500g' } ], answer: 0 },
+            { category: '分数入門', q: 'ピザを 4つに 同じ大きさで分けました。\n1つ分は どれで表す？', choices: [ { emoji: '🍕', text: '1/4 （4分の1）' }, { emoji: '🍕', text: '1/3 （3分の1）' }, { emoji: '🍕', text: '4/1' }, { emoji: '🍕', text: '1/5 （5分の1）' } ], answer: 0 },
+            { category: '時刻と時間', q: '午後2時から 午後3時30分までは 何時間何分？', choices: [ { emoji: '🕒', text: '1時間30分' }, { emoji: '🕒', text: '1時間' }, { emoji: '🕒', text: '2時間30分' }, { emoji: '🕒', text: '30分' } ], answer: 0 }
+          ],
+          japanese: [
+            { category: '漢字の読み', q: '「練習」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'れんしゅう' }, { emoji: '📖', text: 'れんしゅ' }, { emoji: '📖', text: 'ねんしゅう' }, { emoji: '📖', text: 'れんじゅう' } ], answer: 0 },
+            { category: '漢字の読み', q: '「試合」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'しあい' }, { emoji: '📖', text: 'しごう' }, { emoji: '📖', text: 'ためしあい' }, { emoji: '📖', text: 'しあん' } ], answer: 0 },
+            { category: '漢字の読み', q: '「病院」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'びょういん' }, { emoji: '📖', text: 'へいいん' }, { emoji: '📖', text: 'びょうえん' }, { emoji: '📖', text: 'やまいいん' } ], answer: 0 },
+            { category: '部首', q: '「海」という漢字の 部首は どれ？', choices: [ { emoji: '📝', text: 'さんずい' }, { emoji: '📝', text: 'うかんむり' }, { emoji: '📝', text: 'くさかんむり' }, { emoji: '📝', text: 'しんにょう' } ], answer: 0 },
+            { category: '部首', q: '「森」という漢字は、どの漢字を 3つ集めて できている？', choices: [ { emoji: '📝', text: '木' }, { emoji: '📝', text: '日' }, { emoji: '📝', text: '口' }, { emoji: '📝', text: '人' } ], answer: 0 },
+            { category: 'ことわざ', q: '「石の上にも（　）」に入る 言葉は どれ？', choices: [ { emoji: '📚', text: '三年' }, { emoji: '📚', text: '一年' }, { emoji: '📚', text: '十年' }, { emoji: '📚', text: '百年' } ], answer: 0 },
+            { category: 'ことわざ', q: '「さるも木から（　）」に入る 言葉は どれ？', choices: [ { emoji: '📚', text: '落ちる' }, { emoji: '📚', text: 'のぼる' }, { emoji: '📚', text: 'ねむる' }, { emoji: '📚', text: 'わらう' } ], answer: 0 },
+            { category: 'ローマ字', q: '「た」を ローマ字で書くと どれ？', choices: [ { emoji: '🔤', text: 'ta' }, { emoji: '🔤', text: 'da' }, { emoji: '🔤', text: 'sa' }, { emoji: '🔤', text: 'chi' } ], answer: 0 },
+            { category: '文の読み方', q: '「ぼくは 毎朝 6時に 起きて、ランニングをする。」\nぼくが 毎朝 することは どれ？', choices: [ { emoji: '📖', text: 'ランニング' }, { emoji: '📖', text: 'べんきょう' }, { emoji: '📖', text: 'キャッチボール' }, { emoji: '📖', text: 'あさごはん作り' } ], answer: 0 },
+            { category: '漢字の読み', q: '「重い」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'おもい' }, { emoji: '📖', text: 'じゅうい' }, { emoji: '📖', text: 'かさない' }, { emoji: '📖', text: 'えらい' } ], answer: 0 }
+          ],
+          english: [
+            { category: '英語リスニング（学校）', speech: 'school', phonemes: ['S', 'K', 'UW', 'L'], wordPairs: [{ en: 'school', kata: 'スクール' }], q: '🔊 聞こえた場所は どれかな？', choices: [ { emoji: '🏫', text: '学校' }, { emoji: '🏠', text: '家' }, { emoji: '🏥', text: '病院' }, { emoji: '🏪', text: '店' } ], answer: 0 },
+            { category: '英語リスニング（月）', speech: 'April', phonemes: ['EY', 'P', 'R', 'AH', 'L'], wordPairs: [{ en: 'April', kata: 'エイプリル' }], q: '🔊 聞こえた月は どれかな？', choices: [ { emoji: '🌸', text: '4月' }, { emoji: '🌸', text: '1月' }, { emoji: '🌸', text: '8月' }, { emoji: '🌸', text: '12月' } ], answer: 0 },
+            { category: '英語リスニング（動作）', speech: 'run', phonemes: ['R', 'AH', 'N'], wordPairs: [{ en: 'run', kata: 'ラン' }], q: '🔊 聞こえた動作は どれかな？', choices: [ { emoji: '🏃', text: '走る' }, { emoji: '🏊', text: '泳ぐ' }, { emoji: '🚶', text: '歩く' }, { emoji: '😴', text: 'ねむる' } ], answer: 0 },
+            { category: '英語リスニング（動作）', speech: 'swim', phonemes: ['S', 'W', 'IH', 'M'], wordPairs: [{ en: 'swim', kata: 'スイム' }], q: '🔊 聞こえた動作は どれかな？', choices: [ { emoji: '🏊', text: '泳ぐ' }, { emoji: '🏃', text: '走る' }, { emoji: '✈️', text: '飛ぶ' }, { emoji: '🎤', text: '歌う' } ], answer: 0 },
+            { category: '英語リスニング（好きなもの）', speech: 'I like music!', phonemes: ['AY', '_', 'L', 'AY', 'K', '_', 'M', 'Y', 'UW', 'Z', 'IH', 'K'], wordPairs: [{ en: 'I', kata: 'アイ' }, { en: 'like', kata: 'ライク' }, { en: 'music!', kata: 'ミュージック！' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '🎵', text: '音楽がすき！' }, { emoji: '📚', text: '本がすき！' }, { emoji: '🎨', text: '絵がすき！' }, { emoji: '⚾', text: '野球がすき！' } ], answer: 0 },
+            { category: '英語リスニング（数）', speech: 'fifteen', phonemes: ['F', 'IH', 'F', 'T', 'IY', 'N'], wordPairs: [{ en: 'fifteen', kata: 'フィフティーン' }], q: '🔊 聞こえた数は どれかな？', choices: [ { emoji: '🔢', text: '15' }, { emoji: '🔢', text: '5' }, { emoji: '🔢', text: '50' }, { emoji: '🔢', text: '13' } ], answer: 0 },
+            { category: '英語リスニング（あいさつ）', speech: 'Good morning!', phonemes: ['G', 'UH', 'D', '_', 'M', 'AO', 'R', 'N', 'IH', 'NG'], wordPairs: [{ en: 'Good', kata: 'グッド' }, { en: 'morning!', kata: 'モーニング！' }], q: '🔊 聞こえたあいさつは どの意味かな？', choices: [ { emoji: '🌅', text: 'おはよう！' }, { emoji: '🌙', text: 'おやすみ' }, { emoji: '👋', text: 'こんばんは' }, { emoji: '🙏', text: 'ありがとう' } ], answer: 0 },
+            { category: '英語リスニング（動物）', speech: 'elephant', phonemes: ['EH', 'L', 'AH', 'F', 'AH', 'N', 'T'], wordPairs: [{ en: 'elephant', kata: 'エレファント' }], q: '🔊 聞こえた動物は どれかな？', choices: [ { emoji: '🐘', text: 'ぞう' }, { emoji: '🦁', text: 'ライオン' }, { emoji: '🐴', text: 'うま' }, { emoji: '🐼', text: 'パンダ' } ], answer: 0 },
+            { category: '英語リスニング（曜日）', speech: 'Monday', phonemes: ['M', 'AH', 'N', 'D', 'EY'], wordPairs: [{ en: 'Monday', kata: 'マンデイ' }], q: '🔊 聞こえた曜日は どれかな？', choices: [ { emoji: '🌙', text: '月曜日（げつようび）' }, { emoji: '🔥', text: '火曜日（かようび）' }, { emoji: '💧', text: '水曜日（すいようび）' }, { emoji: '☀️', text: '日曜日（にちようび）' } ], answer: 0 },
+            { category: '英語リスニング（気持ち）', speech: 'happy', phonemes: ['HH', 'AE', 'P', 'IY'], wordPairs: [{ en: 'happy', kata: 'ハッピー' }], q: '🔊 聞こえた気持ちは どれかな？', choices: [ { emoji: '😊', text: 'うれしい' }, { emoji: '😢', text: 'かなしい' }, { emoji: '😠', text: 'おこっている' }, { emoji: '😴', text: 'ねむい' } ], answer: 0 }
+          ]
+        },
+        5: {
+          math: [
+            { category: '小数のかけ算', q: '2.4 × 3 ＝ いくつ？', choices: [ { emoji: '✖️', text: '7.2' }, { emoji: '✖️', text: '6.12' }, { emoji: '✖️', text: '0.72' }, { emoji: '✖️', text: '72' } ], answer: 0 },
+            { category: '小数のわり算', q: '7.2 ÷ 3 ＝ いくつ？', choices: [ { emoji: '➗', text: '2.4' }, { emoji: '➗', text: '0.24' }, { emoji: '➗', text: '24' }, { emoji: '➗', text: '2.1' } ], answer: 0 },
+            { category: '分数のたし算', q: '1/2 ＋ 1/3 ＝ いくつ？\n（分母を 6 にそろえてみよう）', choices: [ { emoji: '🍕', text: '5/6 （6分の5）' }, { emoji: '🍕', text: '2/5 （5分の2）' }, { emoji: '🍕', text: '1/6 （6分の1）' }, { emoji: '🍕', text: '2/6 （6分の2）' } ], answer: 0 },
+            { category: '割合', q: '40人のうち 10人が 野球部です。\n野球部は 全体の 何％？', choices: [ { emoji: '📊', text: '25％' }, { emoji: '📊', text: '10％' }, { emoji: '📊', text: '40％' }, { emoji: '📊', text: '4％' } ], answer: 0 },
+            { category: '平均', q: '3試合で 2点、4点、3点を取りました。\n1試合の平均は 何点？', choices: [ { emoji: '📊', text: '3点' }, { emoji: '📊', text: '9点' }, { emoji: '📊', text: '2.5点' }, { emoji: '📊', text: '4点' } ], answer: 0 },
+            { category: '体積', q: 'たて2cm、横3cm、高さ4cm の直方体の\n体積は 何cm³？', choices: [ { emoji: '📦', text: '24cm³' }, { emoji: '📦', text: '9cm³' }, { emoji: '📦', text: '12cm³' }, { emoji: '📦', text: '18cm³' } ], answer: 0 },
+            { category: '倍数と約数', q: '12の約数は どれ？', choices: [ { emoji: '🔢', text: '4' }, { emoji: '🔢', text: '5' }, { emoji: '🔢', text: '8' }, { emoji: '🔢', text: '10' } ], answer: 0 },
+            { category: '倍数と約数', q: '6と8の 最小公倍数は どれ？', choices: [ { emoji: '🔢', text: '24' }, { emoji: '🔢', text: '48' }, { emoji: '🔢', text: '12' }, { emoji: '🔢', text: '16' } ], answer: 0 },
+            { category: '角度', q: '三角形の 3つの角の大きさの合計は 何度？', choices: [ { emoji: '📐', text: '180度' }, { emoji: '📐', text: '90度' }, { emoji: '📐', text: '360度' }, { emoji: '📐', text: '270度' } ], answer: 0 },
+            { category: '単位量あたりの大きさ', q: '5mのひもを 4人で 同じ長さに分けると\n1人 何m？', choices: [ { emoji: '📏', text: '1.25m' }, { emoji: '📏', text: '0.8m' }, { emoji: '📏', text: '1.5m' }, { emoji: '📏', text: '2.5m' } ], answer: 0 }
+          ],
+          japanese: [
+            { category: '漢字の読み', q: '「伝統」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'でんとう' }, { emoji: '📖', text: 'つたとし' }, { emoji: '📖', text: 'でんどう' }, { emoji: '📖', text: 'つたとう' } ], answer: 0 },
+            { category: '漢字の読み', q: '「原因」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'げんいん' }, { emoji: '📖', text: 'がんいん' }, { emoji: '📖', text: 'もといん' }, { emoji: '📖', text: 'げんにん' } ], answer: 0 },
+            { category: '慣用句', q: '「頭が下がる」の 意味は どれ？', choices: [ { emoji: '📚', text: '感謝や尊敬の気持ちになる' }, { emoji: '📚', text: 'ねむくなる' }, { emoji: '📚', text: '負けて落ちこむ' }, { emoji: '📚', text: '頭痛がする' } ], answer: 0 },
+            { category: '慣用句', q: '「手を打つ」の 意味は どれ？（慣用句として）', choices: [ { emoji: '📚', text: '対策を考える' }, { emoji: '📚', text: '拍手をする' }, { emoji: '📚', text: '手をたたいて喜ぶ' }, { emoji: '📚', text: 'あいさつをする' } ], answer: 0 },
+            { category: '敬語', q: '「食べる」の 尊敬語は どれ？', choices: [ { emoji: '📝', text: '召し上がる' }, { emoji: '📝', text: 'いただく' }, { emoji: '📝', text: 'ごちそうになる' }, { emoji: '📝', text: '食される' } ], answer: 0 },
+            { category: '敬語', q: '「言う」の 謙譲語は どれ？', choices: [ { emoji: '📝', text: '申す' }, { emoji: '📝', text: 'おっしゃる' }, { emoji: '📝', text: 'ご覧になる' }, { emoji: '📝', text: 'なさる' } ], answer: 0 },
+            { category: 'ことわざ', q: '「ちりも積もれば（　）」に入る言葉は どれ？', choices: [ { emoji: '📚', text: '山となる' }, { emoji: '📚', text: '海となる' }, { emoji: '📚', text: '宝となる' }, { emoji: '📚', text: '星となる' } ], answer: 0 },
+            { category: '接続語', q: '「雨が降った。（　）、試合は中止になった。」\n入る接続語は どれ？', choices: [ { emoji: '📝', text: 'そのため' }, { emoji: '📝', text: 'しかし' }, { emoji: '📝', text: 'たとえば' }, { emoji: '📝', text: 'つまり' } ], answer: 0 },
+            { category: '熟語の読み', q: '「相変わらず」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'あいかわらず' }, { emoji: '📖', text: 'そうへん' }, { emoji: '📖', text: 'あいへん' }, { emoji: '📖', text: 'そうかわらず' } ], answer: 0 },
+            { category: '文の読み方', q: '「彼は 走るのが速いだけでなく、ボールを遠くへ投げることもできる。」\nこの文で分かる彼の特技は いくつある？', choices: [ { emoji: '📖', text: '2つ（速く走る・遠くへ投げる）' }, { emoji: '📖', text: '1つ（速く走る）' }, { emoji: '📖', text: '3つ' }, { emoji: '📖', text: '分からない' } ], answer: 0 }
+          ],
+          english: [
+            { category: '英語リスニング（can）', speech: 'I can swim.', phonemes: ['AY', '_', 'K', 'AE', 'N', '_', 'S', 'W', 'IH', 'M'], wordPairs: [{ en: 'I', kata: 'アイ' }, { en: 'can', kata: 'キャン' }, { en: 'swim.', kata: 'スイム' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '🏊', text: '私は泳げます。' }, { emoji: '🏊', text: '私は泳ぎたいです。' }, { emoji: '🏊', text: '私は泳ぎました。' }, { emoji: '🏊', text: '私は泳げません。' } ], answer: 0 },
+            { category: '英語リスニング（過去形）', speech: 'I played baseball yesterday.', phonemes: ['AY', '_', 'P', 'L', 'EY', 'D', '_', 'B', 'EY', 'S', 'B', 'AO', 'L', '_', 'Y', 'EH', 'S', 'T', 'ER', 'D', 'EY'], wordPairs: [{ en: 'I', kata: 'アイ' }, { en: 'played', kata: 'プレイド' }, { en: 'baseball', kata: 'ベースボール' }, { en: 'yesterday.', kata: 'イエスタデイ' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '⚾', text: '私は昨日、野球をしました。' }, { emoji: '⚾', text: '私は明日、野球をします。' }, { emoji: '⚾', text: '私は毎日、野球をします。' }, { emoji: '⚾', text: '私は野球を見ました。' } ], answer: 0 },
+            { category: '英語リスニング（教科）', speech: 'science', phonemes: ['S', 'AY', 'AH', 'N', 'S'], wordPairs: [{ en: 'science', kata: 'サイエンス' }], q: '🔊 聞こえた教科は どれかな？', choices: [ { emoji: '🔬', text: '理科' }, { emoji: '🔬', text: '算数' }, { emoji: '🔬', text: '社会' }, { emoji: '🔬', text: '音楽' } ], answer: 0 },
+            { category: '英語リスニング（教科）', speech: 'math', phonemes: ['M', 'AE', 'TH'], wordPairs: [{ en: 'math', kata: 'マス' }], q: '🔊 聞こえた教科は どれかな？', choices: [ { emoji: '🔢', text: '算数' }, { emoji: '🔢', text: '国語' }, { emoji: '🔢', text: '理科' }, { emoji: '🔢', text: '体育' } ], answer: 0 },
+            { category: '英語リスニング（場所）', speech: 'library', phonemes: ['L', 'AY', 'B', 'R', 'EH', 'R', 'IY'], wordPairs: [{ en: 'library', kata: 'ライブラリー' }], q: '🔊 聞こえた場所は どれかな？', choices: [ { emoji: '📚', text: '図書館' }, { emoji: '📚', text: '体育館' }, { emoji: '📚', text: '教室' }, { emoji: '📚', text: '校庭' } ], answer: 0 },
+            { category: '英語リスニング（天気）', speech: 'cloudy', phonemes: ['K', 'L', 'AW', 'D', 'IY'], wordPairs: [{ en: 'cloudy', kata: 'クラウディ' }], q: '🔊 聞こえた天気は どれかな？', choices: [ { emoji: '☁️', text: 'くもり' }, { emoji: '☀️', text: '晴れ' }, { emoji: '🌧️', text: '雨' }, { emoji: '❄️', text: '雪' } ], answer: 0 },
+            { category: '英語リスニング（頻度）', speech: 'always', phonemes: ['AO', 'L', 'W', 'EY', 'Z'], wordPairs: [{ en: 'always', kata: 'オールウェイズ' }], q: '🔊 聞こえた言葉の意味は どれかな？', choices: [ { emoji: '🔁', text: 'いつも' }, { emoji: '🔁', text: 'ときどき' }, { emoji: '🔁', text: '決して〜ない' }, { emoji: '🔁', text: '今日' } ], answer: 0 },
+            { category: '英語リスニング（職業）', speech: 'teacher', phonemes: ['T', 'IY', 'CH', 'ER'], wordPairs: [{ en: 'teacher', kata: 'ティーチャー' }], q: '🔊 聞こえた職業は どれかな？', choices: [ { emoji: '👩‍🏫', text: '先生' }, { emoji: '👩‍🏫', text: '医者' }, { emoji: '👩‍🏫', text: '選手' }, { emoji: '👩‍🏫', text: '歌手' } ], answer: 0 },
+            { category: '英語リスニング（時刻）', speech: "It's seven o'clock.", phonemes: ['IH', 'T', 'S', '_', 'S', 'EH', 'V', 'AH', 'N', '_', 'AH', 'K', 'L', 'AA', 'K'], wordPairs: [{ en: "It's", kata: 'イッツ' }, { en: 'seven', kata: 'セブン' }, { en: "o'clock.", kata: 'オクロック' }], q: '🔊 聞こえた時刻は どれかな？', choices: [ { emoji: '🕖', text: '7時' }, { emoji: '🕖', text: '6時' }, { emoji: '🕖', text: '8時' }, { emoji: '🕖', text: '11時' } ], answer: 0 },
+            { category: '英語リスニング（方向）', speech: 'Turn right.', phonemes: ['T', 'ER', 'N', '_', 'R', 'AY', 'T'], wordPairs: [{ en: 'Turn', kata: 'ターン' }, { en: 'right.', kata: 'ライト' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '➡️', text: '右に曲がって。' }, { emoji: '➡️', text: '左に曲がって。' }, { emoji: '➡️', text: 'まっすぐ進んで。' }, { emoji: '➡️', text: '止まって。' } ], answer: 0 }
+          ]
+        },
+        6: {
+          math: [
+            { category: '分数のかけ算', q: '2/3 × 3/4 ＝ いくつ？', choices: [ { emoji: '🍕', text: '1/2 （2分の1）' }, { emoji: '🍕', text: '6/7 （7分の6）' }, { emoji: '🍕', text: '5/12' }, { emoji: '🍕', text: '6/12 を約分しない数' } ], answer: 0 },
+            { category: '分数のわり算', q: '3/4 ÷ 1/2 ＝ いくつ？\n（わり算は 逆数のかけ算だよ）', choices: [ { emoji: '🍕', text: '3/2 （2分の3）' }, { emoji: '🍕', text: '3/8 （8分の3）' }, { emoji: '🍕', text: '2/3 （3分の2）' }, { emoji: '🍕', text: '1' } ], answer: 0 },
+            { category: '速さ', q: '120kmを 2時間で進む車の 時速は？', choices: [ { emoji: '🚗', text: '時速60km' }, { emoji: '🚗', text: '時速240km' }, { emoji: '🚗', text: '時速40km' }, { emoji: '🚗', text: '時速120km' } ], answer: 0 },
+            { category: '速さ', q: '時速4kmで歩く人が 30分で進む道のりは？', choices: [ { emoji: '🚶', text: '2km' }, { emoji: '🚶', text: '4km' }, { emoji: '🚶', text: '1km' }, { emoji: '🚶', text: '8km' } ], answer: 0 },
+            { category: '比', q: 'ジュースと水を 2：3 の比で混ぜます。\nジュースが 200mL のとき 水は 何mL？', choices: [ { emoji: '🥤', text: '300mL' }, { emoji: '🥤', text: '200mL' }, { emoji: '🥤', text: '250mL' }, { emoji: '🥤', text: '500mL' } ], answer: 0 },
+            { category: '比例', q: 'yが xに比例して、x＝2のとき y＝6です。\nx＝5のとき yは いくつ？', choices: [ { emoji: '📈', text: '15' }, { emoji: '📈', text: '10' }, { emoji: '📈', text: '11' }, { emoji: '📈', text: '30' } ], answer: 0 },
+            { category: '円の面積', q: '半径3cmの円の面積は 何cm²？\n（円周率は 3.14 で計算しよう）', choices: [ { emoji: '⭕', text: '28.26cm²' }, { emoji: '⭕', text: '18.84cm²' }, { emoji: '⭕', text: '9.42cm²' }, { emoji: '⭕', text: '56.52cm²' } ], answer: 0 },
+            { category: '場合の数', q: 'A・B・Cの3人から 2人の代表を選びます。\n選び方は 何通り？', choices: [ { emoji: '🎲', text: '3通り' }, { emoji: '🎲', text: '6通り' }, { emoji: '🎲', text: '2通り' }, { emoji: '🎲', text: '9通り' } ], answer: 0 },
+            { category: '文字式', q: 'x ＋ 5 の式で、x＝7 のとき 式の値は？', choices: [ { emoji: '🔤', text: '12' }, { emoji: '🔤', text: '57' }, { emoji: '🔤', text: '35' }, { emoji: '🔤', text: '2' } ], answer: 0 },
+            { category: '対称', q: '正方形には 対称の軸が 何本ある？', choices: [ { emoji: '📐', text: '4本' }, { emoji: '📐', text: '2本' }, { emoji: '📐', text: '1本' }, { emoji: '📐', text: '8本' } ], answer: 0 }
+          ],
+          japanese: [
+            { category: '四字熟語', q: '「一石二鳥」の 意味は どれ？', choices: [ { emoji: '📚', text: '1つのことで2つの利益を得る' }, { emoji: '📚', text: '石を投げて鳥を取る' }, { emoji: '📚', text: '2羽の鳥を飼う' }, { emoji: '📚', text: '一度に2つ失敗する' } ], answer: 0 },
+            { category: '故事成語', q: '「矛盾」の話に出てくる品物は どれ？', choices: [ { emoji: '📚', text: '矛（ほこ）と盾（たて）' }, { emoji: '📚', text: '剣と鏡' }, { emoji: '📚', text: '弓と矢' }, { emoji: '📚', text: '筆と紙' } ], answer: 0 },
+            { category: '故事成語', q: '「漁夫の利」の 意味は どれ？', choices: [ { emoji: '📚', text: '争っているすきに第三者が利益を得る' }, { emoji: '📚', text: '漁師がたくさん魚を取る' }, { emoji: '📚', text: '海で宝物を見つける' }, { emoji: '📚', text: '努力が実を結ぶ' } ], answer: 0 },
+            { category: '慣用句', q: '「水に流す」の 意味は どれ？', choices: [ { emoji: '📚', text: '過去のことを忘れて許す' }, { emoji: '📚', text: '川に物を捨てる' }, { emoji: '📚', text: '秘密をばらす' }, { emoji: '📚', text: '泣くのをがまんする' } ], answer: 0 },
+            { category: '漢字の読み', q: '「推薦」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'すいせん' }, { emoji: '📖', text: 'おしせん' }, { emoji: '📖', text: 'すいぜん' }, { emoji: '📖', text: 'とりせん' } ], answer: 0 },
+            { category: '漢字の読み', q: '「編集」の 読み方は どれ？', choices: [ { emoji: '📖', text: 'へんしゅう' }, { emoji: '📖', text: 'あみしゅう' }, { emoji: '📖', text: 'へんしゅ' }, { emoji: '📖', text: 'あんしゅう' } ], answer: 0 },
+            { category: '敬語', q: '先生が「おっしゃる」は 何の敬語？', choices: [ { emoji: '📝', text: '尊敬語' }, { emoji: '📝', text: '謙譲語' }, { emoji: '📝', text: '丁寧語' }, { emoji: '📝', text: '美化語' } ], answer: 0 },
+            { category: '熟語の構成', q: '「上下」と同じ作り方（反対の意味の漢字の組み合わせ）の熟語は どれ？', choices: [ { emoji: '📝', text: '左右' }, { emoji: '📝', text: '学校' }, { emoji: '📝', text: '野球' }, { emoji: '📝', text: '読書' } ], answer: 0 },
+            { category: '文法', q: '「雨が（　）、試合は中止だ。」\n仮定を表す言葉として合うのは どれ？', choices: [ { emoji: '📝', text: '降れば' }, { emoji: '📝', text: '降るから' }, { emoji: '📝', text: '降ったのに' }, { emoji: '📝', text: '降るので' } ], answer: 0 },
+            { category: '四字熟語', q: '「一生（　）」に入る四字熟語は どれ？', choices: [ { emoji: '📚', text: '懸命（一生懸命）' }, { emoji: '📚', text: '二鳥（一石二鳥）' }, { emoji: '📚', text: '致命' }, { emoji: '📚', text: '熱命' } ], answer: 0 }
+          ],
+          english: [
+            { category: '英語リスニング（比較）', speech: 'This ball is bigger than that one.', phonemes: ['DH', 'IH', 'S', '_', 'B', 'AO', 'L', '_', 'IH', 'Z', '_', 'B', 'IH', 'G', 'ER', '_', 'DH', 'AE', 'N', '_', 'DH', 'AE', 'T', '_', 'W', 'AH', 'N'], wordPairs: [{ en: 'This', kata: 'ディス' }, { en: 'ball', kata: 'ボール' }, { en: 'is', kata: 'イズ' }, { en: 'bigger', kata: 'ビッガー' }, { en: 'than', kata: 'ザン' }, { en: 'that', kata: 'ザット' }, { en: 'one.', kata: 'ワン' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '⚾', text: 'このボールは あのボールより大きい。' }, { emoji: '⚾', text: 'このボールは あのボールより小さい。' }, { emoji: '⚾', text: 'このボールは あのボールと同じ大きさ。' }, { emoji: '⚾', text: 'このボールがいちばん大きい。' } ], answer: 0 },
+            { category: '英語リスニング（未来）', speech: 'I will play baseball tomorrow.', phonemes: ['AY', '_', 'W', 'IH', 'L', '_', 'P', 'L', 'EY', '_', 'B', 'EY', 'S', 'B', 'AO', 'L', '_', 'T', 'AH', 'M', 'AA', 'R', 'OW'], wordPairs: [{ en: 'I', kata: 'アイ' }, { en: 'will', kata: 'ウィル' }, { en: 'play', kata: 'プレイ' }, { en: 'baseball', kata: 'ベースボール' }, { en: 'tomorrow.', kata: 'トゥモロー' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '⚾', text: '私は明日、野球をするつもりです。' }, { emoji: '⚾', text: '私は昨日、野球をしました。' }, { emoji: '⚾', text: '私は野球が上手です。' }, { emoji: '⚾', text: '私は野球を見に行きます。（過去）' } ], answer: 0 },
+            { category: '英語リスニング（過去形）', speech: 'I went to the park.', phonemes: ['AY', '_', 'W', 'EH', 'N', 'T', '_', 'T', 'UW', '_', 'DH', 'AH', '_', 'P', 'AA', 'R', 'K'], wordPairs: [{ en: 'I', kata: 'アイ' }, { en: 'went', kata: 'ウェント' }, { en: 'to', kata: 'トゥ' }, { en: 'the', kata: 'ザ' }, { en: 'park.', kata: 'パーク' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '🏞️', text: '私は公園へ行きました。' }, { emoji: '🏞️', text: '私は公園へ行きます。（未来）' }, { emoji: '🏞️', text: '私は公園で遊びたいです。' }, { emoji: '🏞️', text: '私は公園にいます。' } ], answer: 0 },
+            { category: '英語リスニング（職業）', speech: 'scientist', phonemes: ['S', 'AY', 'AH', 'N', 'T', 'IH', 'S', 'T'], wordPairs: [{ en: 'scientist', kata: 'サイエンティスト' }], q: '🔊 聞こえた職業は どれかな？', choices: [ { emoji: '🔬', text: '科学者' }, { emoji: '🔬', text: '医者' }, { emoji: '🔬', text: '先生' }, { emoji: '🔬', text: '料理人' } ], answer: 0 },
+            { category: '英語リスニング（職業）', speech: 'baker', phonemes: ['B', 'EY', 'K', 'ER'], wordPairs: [{ en: 'baker', kata: 'ベイカー' }], q: '🔊 聞こえた職業は どれかな？', choices: [ { emoji: '🍞', text: 'パン屋さん' }, { emoji: '🍞', text: '花屋さん' }, { emoji: '🍞', text: '警察官' }, { emoji: '🍞', text: '運転手' } ], answer: 0 },
+            { category: '英語リスニング（道案内）', speech: 'Go straight.', phonemes: ['G', 'OW', '_', 'S', 'T', 'R', 'EY', 'T'], wordPairs: [{ en: 'Go', kata: 'ゴー' }, { en: 'straight.', kata: 'ストレイト' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '⬆️', text: 'まっすぐ進んで。' }, { emoji: '⬆️', text: '右に曲がって。' }, { emoji: '⬆️', text: 'ここで待って。' }, { emoji: '⬆️', text: '走って行って。' } ], answer: 0 },
+            { category: '英語リスニング（季節）', speech: 'winter', phonemes: ['W', 'IH', 'N', 'T', 'ER'], wordPairs: [{ en: 'winter', kata: 'ウィンター' }], q: '🔊 聞こえた季節は どれかな？', choices: [ { emoji: '❄️', text: '冬' }, { emoji: '❄️', text: '夏' }, { emoji: '❄️', text: '春' }, { emoji: '❄️', text: '秋' } ], answer: 0 },
+            { category: '英語リスニング（持ち主）', speech: 'Whose cap is this?', phonemes: ['HH', 'UW', 'Z', '_', 'K', 'AE', 'P', '_', 'IH', 'Z', '_', 'DH', 'IH', 'S'], wordPairs: [{ en: 'Whose', kata: 'フーズ' }, { en: 'cap', kata: 'キャップ' }, { en: 'is', kata: 'イズ' }, { en: 'this?', kata: 'ディス？' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '🧢', text: 'これは誰の帽子ですか？' }, { emoji: '🧢', text: 'これは私の帽子です。' }, { emoji: '🧢', text: '帽子をかぶってもいいですか？' }, { emoji: '🧢', text: '帽子はどこですか？' } ], answer: 0 },
+            { category: '英語リスニング（好きな教科）', speech: 'My favorite subject is music.', phonemes: ['M', 'AY', '_', 'F', 'EY', 'V', 'ER', 'IH', 'T', '_', 'S', 'AH', 'B', 'JH', 'EH', 'K', 'T', '_', 'IH', 'Z', '_', 'M', 'Y', 'UW', 'Z', 'IH', 'K'], wordPairs: [{ en: 'My', kata: 'マイ' }, { en: 'favorite', kata: 'フェイバリット' }, { en: 'subject', kata: 'サブジェクト' }, { en: 'is', kata: 'イズ' }, { en: 'music.', kata: 'ミュージック' }], q: '🔊 聞こえた英語は どの意味かな？', choices: [ { emoji: '🎵', text: '私の好きな教科は音楽です。' }, { emoji: '🎵', text: '私の好きな教科は体育です。' }, { emoji: '🎵', text: '私は音楽が上手です。' }, { emoji: '🎵', text: '私は音楽を聞きました。' } ], answer: 0 },
+            { category: '英語リスニング（比較）', speech: 'faster', phonemes: ['F', 'AE', 'S', 'T', 'ER'], wordPairs: [{ en: 'faster', kata: 'ファスター' }], q: '🔊 聞こえた言葉の意味は どれかな？', choices: [ { emoji: '💨', text: 'より速く（速い）' }, { emoji: '💨', text: 'いちばん速い' }, { emoji: '💨', text: 'とても遅い' }, { emoji: '💨', text: '速さ' } ], answer: 0 }
+          ]
+        }
+      };
+      QUESTION_BANKS_BY_GRADE[4] = QUESTION_BANK;
+
+      function getCurrentQuestionGrade() {
+        try {
+          const wins = (state.stageWins || []).reduce((sum, n) => sum + (n || 0), 0);
+          return Math.min(6, 1 + Math.floor(wins / 3));
+        } catch (err) {
+          return 4;
+        }
+      }
+
+
       /*************************************************************************
        * 5. 5 RPG ADVENTURE STAGES & ENEMY ROSTER
        *************************************************************************/
@@ -4316,7 +4520,7 @@
         try {
           audio.stopAll();
           const slot = TURN_SLOTS[battle.turnIdx];
-          const bank = QUESTION_BANK[slot.key];
+          const bank = (QUESTION_BANKS_BY_GRADE[getCurrentQuestionGrade()] || QUESTION_BANK)[slot.key];
 
           let available = [];
           for (let i = 0; i < bank.length; i++) {
