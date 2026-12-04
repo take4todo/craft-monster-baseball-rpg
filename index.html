@@ -3583,6 +3583,136 @@
           return 4;
         }
       }
+// ===== 算数の無限生成（学年は表示しない・答えは生成時に計算するので必ず正しい） =====
+      function genMathQuestion(grade) {
+        function ri(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
+        function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffleArr(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; } return r; }
+        function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+        // 整数の答えに対する選択肢（正解＋それらしい誤答3つ）
+        function numQ(category, q, ans, emoji, suffix, extraCands) {
+          const seen = new Set([ans]);
+          const cands = [];
+          const push = function (v) { if (typeof v === 'number' && isFinite(v) && Math.floor(v) === v && v >= 0 && !seen.has(v)) { seen.add(v); cands.push(v); } };
+          (extraCands || []).forEach(push);
+          if (ans >= 10 && ans <= 99) { const sw = (ans % 10) * 10 + Math.floor(ans / 10); if (sw !== ans) push(sw); }
+          [1, -1, 2, -2, 10, -10, 5, -5, 11, -11, 20, -20, 3, -3, 100, -100, 4, -4, 50, -50].forEach(function (d) { push(ans + d); });
+          const wrong = shuffleArr(cands).slice(0, 3);
+          const all = shuffleArr([ans].concat(wrong));
+          return { category: category, q: q, choices: all.map(function (v) { return { emoji: emoji, text: String(v) + (suffix || '') }; }), answer: all.indexOf(ans) };
+        }
+        // 分数の答えに対する選択肢（text は「n/d （d分のn）」形式）
+        function fracText(n, d) { return n + '/' + d + ' （' + d + '分の' + n + '）'; }
+        function fracQ(category, q, n, d, emoji, wrongPairs) {
+          const g = gcd(n, d); n = n / g; d = d / g;
+          const correct = n + '/' + d;
+          const seen = new Set([correct]);
+          const wrong = [];
+          (wrongPairs || []).forEach(function (p) {
+            let wn = p[0], wd = p[1];
+            if (wd <= 0 || wn < 0) return;
+            const gg = gcd(wn, wd); wn = wn / gg; wd = wd / gg;
+            const key = wn + '/' + wd;
+            if (!seen.has(key)) { seen.add(key); wrong.push([wn, wd]); }
+          });
+          let k = 1;
+          while (wrong.length < 3) {
+            const cand = [n + k, d];
+            const key = cand[0] + '/' + cand[1];
+            if (!seen.has(key)) { seen.add(key); wrong.push(cand); }
+            k++;
+          }
+          const all = shuffleArr([[n, d]].concat(wrong.slice(0, 3)));
+          return { category: category, q: q, choices: all.map(function (p) { return { emoji: emoji, text: fracText(p[0], p[1]) }; }), answer: all.findIndex(function (p) { return p[0] === n && p[1] === d; }) };
+        }
+        function fmtT(t) { const v = t / 10; return (v % 1 === 0) ? String(v) : v.toFixed(1); } // 10分率→小数文字列
+
+        const G = {};
+
+        G[1] = [
+          function () { const a = ri(2, 9), b = ri(2, 9); return numQ('たし算', a + ' ＋ ' + b + ' ＝ いくつ？', a + b, '🍎'); },
+          function () { const a = ri(6, 20), b = ri(2, a - 2); return numQ('ひき算', a + ' − ' + b + ' ＝ いくつ？', a - b, '🍬'); },
+          function () { const a = ri(3, 9), b = ri(2, 9); return numQ('あわせて', '野球ボールが ' + a + 'こ あります。\n' + b + 'こ もらうと ぜんぶで 何こ？', a + b, '⚾', 'こ'); },
+          function () { const a = ri(6, 15), b = ri(2, a - 2); return numQ('のこり', 'あめが ' + a + 'こ あります。\n' + b + 'こ たべると のこりは 何こ？', a - b, '🍬', 'こ'); },
+          function () {
+            const s = new Set(); while (s.size < 4) s.add(ri(5, 99));
+            const nums = Array.from(s); const mx = Math.max.apply(null, nums);
+            return { category: 'かずの大きさ', q: 'いちばん 大きい かずは どれ？', choices: nums.map(function (v) { return { emoji: '🔢', text: String(v) }; }), answer: nums.indexOf(mx) };
+          }
+        ];
+
+        G[2] = [
+          function () { const a = ri(15, 99), b = ri(15, 99); return numQ('筆算たし算', a + ' ＋ ' + b + ' ＝ いくつ？', a + b, '✏️'); },
+          function () { const a = ri(35, 99), b = ri(12, a - 6); return numQ('筆算ひき算', a + ' − ' + b + ' ＝ いくつ？', a - b, '✏️'); },
+          function () { const a = ri(2, 9), b = ri(2, 9); return numQ('九九', a + ' × ' + b + ' ＝ いくつ？', a * b, '✖️'); },
+          function () { const a = ri(1, 7), b = ri(1, 9 - a); return numQ('大きな数', (a * 100) + ' ＋ ' + (b * 100) + ' ＝ いくつ？', (a + b) * 100, '🔢'); },
+          function () { const a = ri(3, 48) * 10, b = ri(3, 48) * 10; return numQ('お金', a + '円の ノートと ' + b + '円の えんぴつを 買います。\nぜんぶで 何円？', a + b, '💴', '円'); },
+          function () { const a = ri(15, 95); return numQ('お金', '100円で ' + a + '円の あめを 買います。\nおつりは 何円？', 100 - a, '💴', '円'); }
+        ];
+
+        G[3] = [
+          function () { const a = ri(12, 99), b = ri(2, 9); return numQ('かけ算', a + ' × ' + b + ' ＝ いくつ？', a * b, '✖️'); },
+          function () { const b = ri(2, 9), qq = ri(3, 9); return numQ('わり算', (b * qq) + ' ÷ ' + b + ' ＝ いくつ？', qq, '➗'); },
+          function () { const a = ri(120, 899), b = ri(120, 899); return numQ('大きな数の計算', a + ' ＋ ' + b + ' ＝ いくつ？', a + b, '🔢'); },
+          function () { const a = ri(200, 999), b = ri(110, a - 60); return numQ('大きな数の計算', a + ' − ' + b + ' ＝ いくつ？', a - b, '🔢'); },
+          function () { const a = ri(3, 9), b = ri(4, 9); return numQ('かけ算', 'ボールが 1はこに ' + b + 'こ 入っています。\n' + a + 'はこで 何こ？', a * b, '⚾', 'こ'); }
+        ];
+
+        G[4] = [
+          function () { const b = ri(3, 9), qq = ri(11, 40); return numQ('わり算', (b * qq) + ' ÷ ' + b + ' ＝ いくつ？', qq, '➗'); },
+          function () { const a = ri(102, 999), b = ri(2, 9); return numQ('かけ算', a + ' × ' + b + ' ＝ いくつ？', a * b, '✖️'); },
+          function () {
+            const A = ri(11, 98), B = ri(11, 99 - 10); const T = A + B;
+            const mk = function (t) { return fmtT(t); };
+            const seen = new Set([T]); const wrong = [];
+            [1, -1, 10, -10, 2, -2, 11, -11].forEach(function (d) { const v = T + d; if (v > 0 && !seen.has(v)) { seen.add(v); wrong.push(v); } });
+            const all = shuffleArr([T].concat(wrong.slice(0, 3)));
+            return { category: '小数のたし算', q: mk(A) + ' ＋ ' + mk(B) + ' ＝ いくつ？', choices: all.map(function (v) { return { emoji: '🔢', text: mk(v) }; }), answer: all.indexOf(T) };
+          },
+          function () { const d = ri(3, 9), a = ri(1, d - 2), b = ri(1, d - a - 1); return fracQ('分数の計算', a + '/' + d + ' ＋ ' + b + '/' + d + ' ＝ いくつ？', a + b, d, '🍕', [[a + b, d * 2], [Math.abs(a - b), d], [a + b + 1, d]]); },
+          function () { const a = ri(3, 19), b = ri(3, 19); return numQ('面積', 'たて ' + a + ' cm、よこ ' + b + ' cmの 長方形の 面積は？', a * b, '📐', 'cm²'); }
+        ];
+
+        G[5] = [
+          function () {
+            const A = ri(11, 99), n = ri(2, 9); const T = A * n; // 10分率のまま計算（答えは T/10）
+            const seen = new Set([T]); const wrong = [];
+            [n, -n, 10, -10, A, -A, 1, -1].forEach(function (d) { const v = T + d; if (v > 0 && !seen.has(v)) { seen.add(v); wrong.push(v); } });
+            const all = shuffleArr([T].concat(wrong.slice(0, 3)));
+            return { category: '小数の計算', q: fmtT(A) + ' × ' + n + ' ＝ いくつ？', choices: all.map(function (v) { return { emoji: '🔢', text: fmtT(v) }; }), answer: all.indexOf(T) };
+          },
+          function () {
+            const pair = pickOne([[2, 4], [3, 6], [2, 6], [4, 6], [3, 4], [2, 3]]);
+            const b = pair[0], d = pair[1];
+            const a = 1, c = 1;
+            const n = a * (12 / b) + c * (12 / d), dd = 12;
+            return fracQ('分数の計算', a + '/' + b + ' ＋ ' + c + '/' + d + ' ＝ いくつ？', n, dd, '🍕', [[a + c, b + d], [n, dd * 2], [n + 1, dd]]);
+          },
+          function () { const b = pickOne([100, 200, 300, 400]), p = pickOne([10, 20, 25, 50, 5]); const v = b * p / 100; return numQ('割合', b + ' の ' + p + '%は いくつ？', v, '🎯', '', [v + b / 10, v - b / 10, b / 10]); },
+          function () { const x = ri(20, 90), y = ri(20, 90); let z = ri(20, 90); while ((x + y + z) % 3 !== 0) z = ri(20, 90); return numQ('平均', '3回の テストが ' + x + '点、' + y + '点、' + z + '点でした。\n平均は 何点？', (x + y + z) / 3, '📊', '点'); }
+        ];
+
+        G[6] = [
+          function () {
+            const b = ri(2, 6), a = ri(1, b - 1); const d = ri(2, 6), c = ri(1, d - 1);
+            return fracQ('分数の計算', a + '/' + b + ' × ' + c + '/' + d + ' ＝ いくつ？', a * c, b * d, '🍕', [[a * c, b + d], [a + c, b * d], [a * c + c, b * d]]);
+          },
+          function () {
+            const b = ri(2, 9), a = ri(1, b * 2), n = ri(2, 5);
+            return fracQ('分数の計算', a + '/' + b + ' ÷ ' + n + ' ＝ いくつ？', a, b * n, '🍕', [[a * n, b], [a, b + n], [a + 1, b * n]]);
+          },
+          function () { const P = ri(4, 18) * 50, p = pickOne([10, 20, 30]); const disc = P * p / 100; const v = P - disc; return numQ('値引き', '定価 ' + P + '円の グラブが ' + p + '%引きです。\n値引き後の 値段は 何円？', v, '💴', '円', [disc, P - P / 10, P]); },
+          function () { const v = pickOne([4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 50, 60]), t = ri(2, 6); return numQ('速さ', '車で ' + (v * t) + ' kmの 道のりを ' + t + ' 時間で 走りました。\n時速は 何km？', v, '🚗', 'km', [v + 5, v - 2, v * t / 2]); },
+          function () { const a = ri(3, 9), u = ri(20, 90); return numQ('割合', 'ボール ' + a + '個で ' + (a * u) + '円です。\n1個は 何円？', u, '⚾', '円'); }
+        ];
+
+        const table = G[grade] || G[4];
+        try {
+          return table[Math.floor(Math.random() * table.length)]();
+        } catch (e) {
+          return null;
+        }
+      }
 
 
       /*************************************************************************
@@ -4520,21 +4650,27 @@
         try {
           audio.stopAll();
           const slot = TURN_SLOTS[battle.turnIdx];
-          const bank = (QUESTION_BANKS_BY_GRADE[getCurrentQuestionGrade()] || QUESTION_BANK)[slot.key];
-
-          let available = [];
-          for (let i = 0; i < bank.length; i++) {
-            if (!battle.usedIndices[slot.key].includes(i)) available.push(i);
+          let rawQ = null;
+          if (slot.key === 'math' && typeof genMathQuestion === 'function') {
+            rawQ = genMathQuestion(getCurrentQuestionGrade());
           }
-          if (available.length === 0) {
-            battle.usedIndices[slot.key] = [];
-            for (let i = 0; i < bank.length; i++) available.push(i);
+          if (!rawQ) {
+            const bank = (QUESTION_BANKS_BY_GRADE[getCurrentQuestionGrade()] || QUESTION_BANK)[slot.key];
+
+            let available = [];
+            for (let i = 0; i < bank.length; i++) {
+              if (!battle.usedIndices[slot.key].includes(i)) available.push(i);
+            }
+            if (available.length === 0) {
+              battle.usedIndices[slot.key] = [];
+              for (let i = 0; i < bank.length; i++) available.push(i);
+            }
+
+            const pickedIdx = available[Math.floor(Math.random() * available.length)];
+            battle.usedIndices[slot.key].push(pickedIdx);
+
+            rawQ = bank[pickedIdx];
           }
-
-          const pickedIdx = available[Math.floor(Math.random() * available.length)];
-          battle.usedIndices[slot.key].push(pickedIdx);
-
-          const rawQ = bank[pickedIdx];
           const shuffledChoices = rawQ.choices
             .map((ch, idx) => ({ ...ch, isCorrect: idx === rawQ.answer, eliminated: false }))
             .sort(() => Math.random() - 0.5);
